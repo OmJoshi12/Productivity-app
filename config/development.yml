@@ -18,8 +18,10 @@ public:
     enabled: true
     code: '1234'
 
-account:
-  enable_bootstrap_tasks: true
+accounts:
+  token_signing_key: 'JWT_TOKEN'
+  token_expiry_days: 1
+  token_expires_in_seconds: 3600
   create_test_user_account: true
   test_user:
     first_name: "Dev"

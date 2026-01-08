@@ -28,13 +28,14 @@ const Input: React.FC<InputProps> = ({
 }) => (
   <div
     className={clsx(
-      'w-full rounded-lg border bg-white p-4 outline-none focus:border-primary focus-visible:shadow-none',
-      error ? 'border-red-500' : 'border-stroke',
+      'w-full rounded-lg border bg-white p-3 transition-all duration-200 ease-in-out',
+      'focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10',
+      error ? 'border-red-500 focus-within:border-red-500 focus-within:ring-red-500/10' : 'border-stroke',
     )}
   >
     <HorizontalStackLayout gap={2}>
       {startEnhancer && (
-        <span className="flex h-full min-w-6 items-center justify-center">
+        <span className="flex h-full min-w-6 items-center justify-center text-body">
           {startEnhancer}
         </span>
       )}
@@ -42,7 +43,7 @@ const Input: React.FC<InputProps> = ({
         {...props}
         autoComplete="off"
         className={clsx(
-          'w-full flex-1 appearance-none outline-none',
+          'w-full flex-1 appearance-none bg-transparent outline-none text-black dark:text-white',
           '[&::-webkit-inner-spin-button]:appearance-none',
           textAlign === 'left' && 'text-left',
           textAlign === 'center' && 'text-center',
@@ -53,7 +54,7 @@ const Input: React.FC<InputProps> = ({
         ref={handleInputRef ? (ref) => handleInputRef(ref) : null}
       />
       {endEnhancer && (
-        <span className="flex h-full min-w-6 items-center justify-center">
+        <span className="flex h-full min-w-6 items-center justify-center text-body">
           {endEnhancer}
         </span>
       )}

@@ -16,6 +16,8 @@ TASK_VALIDATION_SCHEMA = {
             "active": {"bsonType": "bool"},
             "created_at": {"bsonType": "date"},
             "updated_at": {"bsonType": "date"},
+            "priority": {"enum": ["low", "medium", "high"]},
+            "status": {"enum": ["pending", "in_progress", "completed"]},
         },
     }
 }

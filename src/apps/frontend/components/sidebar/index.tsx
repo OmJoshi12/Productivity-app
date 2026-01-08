@@ -18,12 +18,18 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside
       ref={sidebar}
-      className={`absolute left-0 top-0 z-9999 flex h-screen w-72.5 flex-col overflow-y-hidden bg-black duration-300 ease-linear dark:bg-boxdark lg:static lg:translate-x-0 ${
+      className={`absolute left-0 top-0 z-[9999] flex h-screen w-[18.125rem] flex-col overflow-y-hidden bg-boxdark duration-300 ease-linear lg:static lg:translate-x-0 ${
         isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
       {/* <!-- SIDEBAR HEADER --> */}
-      <div className="flex items-center justify-end gap-2 px-6 py-5.5 lg:py-6.5">
+      <div className="flex items-center justify-between gap-2 px-6 py-[1.375rem] lg:py-[1.625rem]">
+        <div className="flex items-center gap-2">
+           {/* Placeholder for Logo */}
+           <div className="h-8 w-8 rounded bg-primary"></div>
+           <span className="text-xl font-bold text-white">Productivity App</span>
+        </div>
+
         <button
           ref={trigger}
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -37,8 +43,8 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       {/* <!-- SIDEBAR MENU --> */}
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear">
-        <nav className="p-2 lg:px-6">
-          <h3 className="mb-2 ml-4 mt-4 text-sm font-semibold text-bodydark2">
+        <nav className="mt-5 py-4 px-4 lg:mt-9 lg:px-6">
+          <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
             MENU
           </h3>
           <ul className="mb-6 flex flex-col gap-1.5">

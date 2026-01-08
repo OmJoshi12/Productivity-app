@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import { AsyncError } from 'frontend//types';
+import { AsyncError } from 'frontend/types';
 import {
   VerticalStackLayout,
   FormControl,
@@ -10,25 +10,24 @@ import {
   Button,
   Input,
 } from 'frontend/components';
-import { CustomLayout } from 'frontend/components/layouts/custom-layout.component';
-import { LayoutType } from 'frontend/components/layouts/layout-config';
 import routes from 'frontend/constants/routes';
 import LoginFormCheckbox from 'frontend/pages/login/login-form-checkbox';
 import useLoginForm from 'frontend/pages/login/login-form.hook';
 import { ButtonType, ButtonKind } from 'frontend/types/button';
+
+// Import email icon
+import emailIcon from '../../../../assets/img/icon/email.svg';
 
 type LoginFields = 'username' | 'password';
 
 interface LoginFormProps {
   onSuccess: () => void;
   onError: (error: AsyncError) => void;
-  layoutType?: LayoutType;
 }
 
 const LoginForm: React.FC<LoginFormProps> = ({
   onError,
   onSuccess,
-  layoutType = LayoutType.Default,
 }) => {
   const { formik, isLoginLoading } = useLoginForm({ onSuccess, onError });
 
@@ -36,9 +35,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
     formik.touched[field] ? formik.errors[field] : '';
 
   return (
-    <CustomLayout layoutType={layoutType}>
-      <form onSubmit={formik.handleSubmit}>
-        <VerticalStackLayout gap={5}>
+    <form onSubmit={formik.handleSubmit}>
+      <VerticalStackLayout gap={5}>
           <FormControl label="Email" error={getFormikError('username')}>
             <Input
               data-testid="username"
@@ -46,7 +44,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
               endEnhancer={
                 <img
                   className="fill-current opacity-50"
-                  src="/assets/img/icon/email.svg"
+                  src={emailIcon}
                   alt="email icon"
                 />
               }
@@ -96,7 +94,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
           </p>
         </VerticalStackLayout>
       </form>
-    </CustomLayout>
   );
 };
 

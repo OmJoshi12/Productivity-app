@@ -19,20 +19,20 @@ const UserMenuDropdown: React.FC<UserMenuDropdownProps> = ({
     ref={dropdownRef}
     onFocus={() => setDropdownOpen(true)}
     onBlur={() => setDropdownOpen(false)}
-    className={`absolute right-0 mt-4 flex w-55 flex-col gap-5 rounded-sm border border-stroke bg-white px-6 py-5 shadow-default dark:border-strokedark dark:bg-boxdark ${
+    className={`absolute right-0 mt-4 flex w-56 flex-col gap-2 rounded-xl border border-stroke bg-white p-3 shadow-xl dark:border-strokedark dark:bg-boxdark ${
       dropdownOpen === true ? 'block' : 'hidden'
     }`}
   >
     {userMenuDropdownItems.map((item, index) => (
       <button
         key={index}
-        className="flex items-center gap-3.5  text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
+        className="flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-black duration-300 ease-in-out hover:bg-gray-100 hover:text-primary dark:text-white dark:hover:bg-meta-4"
         onClick={item.onClick}
       >
         <img
-          className="fill-current opacity-50 sm:block"
+          className="h-5 w-5 fill-current opacity-70"
           src={item.iconPath}
-          alt="logout icon"
+          alt="icon"
         />
         {item.label}
       </button>

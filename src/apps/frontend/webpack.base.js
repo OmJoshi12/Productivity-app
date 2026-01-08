@@ -66,6 +66,18 @@ module.exports = {
           },
         ],
       },
+      {
+        test: /\.(png|jpe?g|gif|svg)$/i,
+        type: 'asset',
+        parser: {
+          dataUrlCondition: {
+            maxSize: 8192, // 8kb
+          },
+        },
+        generator: {
+          filename: 'assets/img/[name][hash][ext]',
+        },
+      },
     ],
   },
   resolve: {

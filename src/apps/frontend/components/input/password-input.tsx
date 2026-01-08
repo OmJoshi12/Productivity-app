@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 
-import Button from 'frontend/components/button';
 import Input from 'frontend/components/input/';
-import { ButtonKind } from 'frontend/types/button';
+
+// Import eye icons
+import eyeOpenIcon from '../../../../assets/img/icon/eye-open.svg';
+import eyeClosedIcon from '../../../../assets/img/icon/eye-closed.svg';
 
 interface PasswordInputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -30,21 +32,26 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
     <Input
       data-testid="password"
       endEnhancer={
-        <Button onClick={togglePasswordVisibility} kind={ButtonKind.SECONDARY}>
+        <button
+          onClick={togglePasswordVisibility}
+          className="flex items-center justify-center p-1 rounded hover:bg-gray-100 transition-colors focus:outline-none"
+          type="button"
+          tabIndex={-1}
+        >
           {isPasswordVisible ? (
             <img
-              className="size-6.5 opacity-65"
-              src="/assets/img/icon/eye-closed.svg"
+              className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity"
+              src={eyeClosedIcon}
               alt="hide password icon"
             />
           ) : (
             <img
-              className="size-6.5 opacity-65"
-              src="/assets/img/icon/eye-open.svg"
+              className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity"
+              src={eyeOpenIcon}
               alt="show password icon"
             />
           )}
-        </Button>
+        </button>
       }
       {...props}
       error={error}

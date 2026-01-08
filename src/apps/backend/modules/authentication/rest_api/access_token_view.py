@@ -35,5 +35,8 @@ class AccessTokenView(MethodView):
                 params=AccountSearchParams(username=access_token_params.username, password=access_token_params.password)
             )
             access_token = AuthenticationService.create_access_token_by_username_and_password(account=account)
+        else:
+            from modules.authentication.errors import AccessTokenInvalidError
+            raise AccessTokenInvalidError("Invalid request. Provide either username/password or phone_number/otp_code.")
         access_token_dict = asdict(access_token)
         return jsonify(access_token_dict), 201

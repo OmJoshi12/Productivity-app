@@ -1,4 +1,4 @@
-import React, { createContext, PropsWithChildren, useContext } from 'react';
+import React, { createContext, PropsWithChildren, useContext, useState } from 'react';
 
 import useAsync from 'frontend/contexts/async.hook';
 import { AuthService } from 'frontend/services';
@@ -68,9 +68,7 @@ const loginFn = async (
   return result;
 };
 
-const logoutFn = (): void => removeAccessTokenFromStorage();
 
-const isUserAuthenticated = () => !!getAccessTokenFromStorage();
 
 const sendOTPFn = async (
   phoneNumber: PhoneNumber,
@@ -88,6 +86,8 @@ const verifyOTPFn = async (
 };
 
 export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState(!!getAccessTokenFromStorage());
+
   const {
     asyncCallback: signup,
     error: signupError,
@@ -98,7 +98,7 @@ export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
     isLoading: isLoginLoading,
     error: loginError,
     result: loginResult,
-    asyncCallback: login,
+    asyncCallback: loginAsync,
   } = useAsync(loginFn);
 
   const {
@@ -111,8 +111,29 @@ export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
     isLoading: isVerifyOTPLoading,
     error: verifyOTPError,
     result: verifyOTPResult,
-    asyncCallback: verifyOTP,
+    asyncCallback: verifyOTPAsync,
   } = useAsync(verifyOTPFn);
+
+  const handleLogin = async (username: string, password: string) => {
+    const result = await loginAsync(username, password);
+    if (getAccessTokenFromStorage()) {
+      setIsAuthenticated(true);
+    }
+    return result;
+  };
+
+  const handleLogout = () => {
+    removeAccessTokenFromStorage();
+    setIsAuthenticated(false);
+  };
+
+  const handleVerifyOTP = async (phoneNumber: PhoneNumber, otp: string) => {
+    const result = await verifyOTPAsync(phoneNumber, otp);
+    if (getAccessTokenFromStorage()) {
+      setIsAuthenticated(true);
+    }
+    return result;
+  };
 
   return (
     <AuthContext.Provider
@@ -120,17 +141,17 @@ export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
         isLoginLoading,
         isSendOTPLoading,
         isSignupLoading,
-        isUserAuthenticated,
+        isUserAuthenticated: () => isAuthenticated,
         isVerifyOTPLoading,
-        login,
+        login: handleLogin,
         loginError,
         loginResult,
-        logout: logoutFn,
+        logout: handleLogout,
         sendOTP,
         sendOTPError,
         signup,
         signupError,
-        verifyOTP,
+        verifyOTP: handleVerifyOTP,
         verifyOTPError,
         verifyOTPResult,
       }}

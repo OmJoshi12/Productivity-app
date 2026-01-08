@@ -1,3 +1,14 @@
+# Productivity App
+
+A full-stack productivity application built with Flask, React, and MongoDB. This project provides a robust dashboard for managing tasks with priority and status tracking.
+
+## Features
+
+- **Task Management**: Create, read, update, and delete tasks.
+- **Task Metadata**: Track task priority (Low, Medium, High) and status (Pending, In Progress, Completed).
+- **Sample Data**: Quickly seed the dashboard with sample tasks for testing.
+- **Modern UI**: Responsive dashboard with color-coded badges and intuitive controls.
+
 # Flask React Template
 
 Boilerplate project for Flask, React & MongoDB based projects. This README documents the steps necessary to get the application up and running, and various components of the application.

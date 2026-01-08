@@ -13,4 +13,7 @@ class TaskUtil:
             description=validated_task_data.description,
             id=str(validated_task_data.id),
             title=validated_task_data.title,
+            priority=validated_task_data.priority,
+            status=validated_task_data.status,
+            created_at=validated_task_data.created_at,
         )

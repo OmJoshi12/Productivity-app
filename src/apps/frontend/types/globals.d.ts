@@ -1,5 +1,7 @@
 export {};
 
+
+
 declare global {
   const Config: {
     env: string;
@@ -9,6 +11,9 @@ declare global {
   interface Window {
     __insp: Array<Array<string | number>>;
     __inspld: number;
-    Config;
+    Config: {
+      env: string;
+      inspectletKey: string;
+    };
   }
 }

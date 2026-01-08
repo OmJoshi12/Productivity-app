@@ -30,10 +30,10 @@ const App = () => {
 
 export const protectedRoutes = [
   {
-    path: '',
     element: <App />,
     children: [
-      { path: '', element: <Dashboard /> },
+      { path: '/', element: <Dashboard /> },
+      { path: '/tasks', element: <Dashboard /> },
       { path: '*', element: <NotFound /> },
     ],
   },

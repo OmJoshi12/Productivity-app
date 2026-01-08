@@ -22,7 +22,11 @@ class TaskWriter:
     @staticmethod
     def create_task(*, params: CreateTaskParams) -> Task:
         task_bson = TaskModel(
-            account_id=params.account_id, description=params.description, title=params.title
+            account_id=params.account_id,
+            description=params.description,
+            title=params.title,
+            priority=params.priority,
+            status=params.status,
         ).to_bson()
 
         query = TaskRepository.collection().insert_one(task_bson)
@@ -34,7 +38,15 @@ class TaskWriter:
     def update_task(*, params: UpdateTaskParams) -> Task:
         updated_task_bson = TaskRepository.collection().find_one_and_update(
             {"_id": ObjectId(params.task_id), "account_id": params.account_id, "active": True},
-            {"$set": {"description": params.description, "title": params.title, "updated_at": datetime.now()}},
+            {
+                "$set": {
+                    "description": params.description,
+                    "title": params.title,
+                    "priority": params.priority.value,
+                    "status": params.status.value,
+                    "updated_at": datetime.now(),
+                }
+            },
             return_document=ReturnDocument.AFTER,
         )
 

@@ -16,6 +16,9 @@ import useSignupForm from 'frontend/pages/authentication/signup/signup-form.hook
 import { AsyncError } from 'frontend/types';
 import { ButtonKind, ButtonType } from 'frontend/types/button';
 
+// Import email icon
+import emailIcon from '../../../../../assets/img/icon/email.svg';
+
 type SignupFields =
   | 'firstName'
   | 'lastName'
@@ -84,7 +87,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
                 <img
                   alt="email icon"
                   className="fill-current opacity-50"
-                  src="/assets/img/icon/email.svg"
+                  src={emailIcon}
                 />
               }
               error={getFormikError('username')}

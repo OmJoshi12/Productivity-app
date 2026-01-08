@@ -81,20 +81,22 @@
 .flatpickr-day:focus,
 .flatpickr-day.prevMonthDay:focus,
 .flatpickr-day.nextMonthDay:focus {
-  @apply border-meta-4 bg-meta-4 dark:border-meta-4 dark:bg-meta-4;
+  @apply border-stroke bg-gray dark:border-strokedark dark:bg-boxdark;
 }
 
 .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
-  @apply shadow-custom-box;
+  @apply shadow-card;
 }
 
 /* Styling for Map Zoom Buttons */
 .map-btn .jvm-zoom-btn,
 .mapOne .jvm-zoom-btn,
 .mapTwo .jvm-zoom-btn {
-  @apply flex h-7.5 w-7.5 items-center justify-center rounded border border-stroke bg-white p-0 text-2xl leading-none text-body hover:border-primary hover:bg-primary hover:text-white dark:border-strokedark dark:text-bodydark dark:hover:border-primary dark:hover:text-white;
+  @apply flex items-center justify-center rounded border border-stroke bg-white p-0 text-2xl leading-none text-body hover:border-primary hover:bg-primary hover:text-white dark:border-strokedark dark:text-bodydark dark:hover:border-primary dark:hover:text-white;
+  height: 1.875rem;
+  width: 1.875rem;
 }
 
 .mapOne .jvm-zoom-btn.jvm-zoomin {

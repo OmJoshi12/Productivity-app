@@ -9,6 +9,7 @@ from modules.application.common.constants import DEFAULT_PAGINATION_PARAMS
 from modules.application.common.types import PaginationParams
 from modules.authentication.rest_api.access_auth_middleware import access_auth_middleware
 from modules.task.errors import TaskBadRequestError
+from modules.task.internal.store.task_model import TaskPriority, TaskStatus
 from modules.task.task_service import TaskService
 from modules.task.types import (
     CreateTaskParams,
@@ -33,8 +34,16 @@ class TaskView(MethodView):
         if not request_data.get("description"):
             raise TaskBadRequestError("Description is required")
 
+        # Optional fields with defaults
+        priority = TaskPriority(request_data.get("priority", TaskPriority.MEDIUM.value))
+        status = TaskStatus(request_data.get("status", TaskStatus.PENDING.value))
+
         create_task_params = CreateTaskParams(
-            account_id=account_id, title=request_data["title"], description=request_data["description"]
+            account_id=account_id,
+            title=request_data["title"],
+            description=request_data["description"],
+            priority=priority,
+            status=status,
         )
 
         created_task = TaskService.create_task(params=create_task_params)
@@ -86,8 +95,19 @@ class TaskView(MethodView):
         if not request_data.get("description"):
             raise TaskBadRequestError("Description is required")
 
+        # Optional fields with defaults (or require them if strict)
+        # For patch, ideally we should allow partial updates, but the Service expects all fields currently.
+        # Let's assume the frontend sends all fields for now or defaults.
+        priority = TaskPriority(request_data.get("priority", TaskPriority.MEDIUM.value))
+        status = TaskStatus(request_data.get("status", TaskStatus.PENDING.value))
+
         update_task_params = UpdateTaskParams(
-            account_id=account_id, task_id=task_id, title=request_data["title"], description=request_data["description"]
+            account_id=account_id,
+            task_id=task_id,
+            title=request_data["title"],
+            description=request_data["description"],
+            priority=priority,
+            status=status,
         )
 
         updated_task = TaskService.update_task(params=update_task_params)

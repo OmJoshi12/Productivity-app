@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 from modules.application.common.types import PaginationParams, PaginationResult, SortParams
+from modules.task.internal.store.task_model import TaskPriority, TaskStatus
 
 
 @dataclass(frozen=True)
@@ -11,6 +12,9 @@ class Task:
     account_id: str
     description: str
     title: str
+    priority: TaskPriority
+    status: TaskStatus
+    created_at: datetime
 
 
 @dataclass(frozen=True)
@@ -31,6 +35,8 @@ class CreateTaskParams:
     account_id: str
     description: str
     title: str
+    priority: TaskPriority = TaskPriority.MEDIUM
+    status: TaskStatus = TaskStatus.PENDING
 
 
 @dataclass(frozen=True)
@@ -39,6 +45,8 @@ class UpdateTaskParams:
     task_id: str
     description: str
     title: str
+    priority: TaskPriority
+    status: TaskStatus
 
 
 @dataclass(frozen=True)
